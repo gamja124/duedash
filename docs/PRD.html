@@ -27,7 +27,7 @@
 <div class="meta">
   Product Requirements Document &amp; AI-Assisted Development Report<br />
   Data Literacy Foundations · 2026 Fall · Assignment 4 · Author: Geonu Kim<br />
-  Live site: <b>https://duedash.vercel.app</b> · Repository: <b>https://github.com/gamja124/duedash</b>
+  Live site: <b>https://duedash-five.vercel.app</b> · Repository: <b>https://github.com/gamja124/duedash</b>
 </div>
 
 <h2>1. Product Overview</h2>
@@ -115,7 +115,7 @@ Cross-links: Home → Planner (CTA), Planner card → Focus (with <code>?task=id
   <li><b>Code organization:</b> one HTML file per page, one shared stylesheet, one shared data/helper script plus one script per page.</li>
   <li><b>Security/robustness:</b> all user text is HTML-escaped before rendering; corrupted storage falls back to an empty list.</li>
   <li><b>Timer accuracy:</b> based on wall-clock end time (<code>Date.now()</code>) rather than counting intervals, so it stays correct in background tabs.</li>
-  <li><b>Hosting:</b> GitHub repository connected to Vercel (static project, auto-deploy on push to <code>main</code>).</li>
+  <li><b>Hosting:</b> source code on GitHub; static deployment to Vercel with the Vercel CLI (<code>vercel deploy --prod</code>).</li>
   <li><b>Browser support:</b> latest Chrome, Edge, Safari, Firefox; mobile width ≥ 375 px.</li>
 </ul>
 
@@ -196,13 +196,13 @@ at 375px. Fix anything that looks wrong."</div>
   <tr><td>Skip logged a full session</td><td>Found during code review of <code>focus.js</code>; added elapsed-time crediting.</td></tr>
   <tr><td>Tab title not reset on pause</td><td>Found in browser test (title stayed "24:58 · DueDash Focus"); reset in <code>stop()</code>.</td></tr>
   <tr><td>Possible HTML injection via titles</td><td>Prevented by <code>escapeHTML()</code>; verified by adding a title containing <code>&lt;b&gt;</code> tags, which rendered as plain text.</td></tr>
-  <tr><td>Deployment environment</td><td>Node.js / GitHub CLI were not installed on the PC, so the agent created the repository and the Vercel project through the web UI in a browser instead of CLIs.</td></tr>
+  <tr><td>Deployment environment</td><td>Node.js was not installed and the Vercel account was linked to a different GitHub account than the one holding the repository, so Vercel's “Import Git Repository” could not see it. The agent created the GitHub repo via the GitHub API, installed a portable Node.js (checksum-verified), and deployed with the Vercel CLI instead.</td></tr>
   <tr><td>Limitation: data is per-browser</td><td>By design (no backend). Cloud sync and LMS import are listed as future Nice-to-have features.</td></tr>
 </table>
 
 <h2>F. Final deployment</h2>
 <ul>
-  <li><b>Vercel URL:</b> https://duedash.vercel.app</li>
+  <li><b>Vercel URL:</b> https://duedash-five.vercel.app</li>
   <li><b>GitHub repository:</b> https://github.com/gamja124/duedash</li>
 </ul>
 <p><b>Reflection.</b> AI made it possible to go from requirements to a deployed service in a single day, but the

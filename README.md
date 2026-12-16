@@ -2,7 +2,8 @@
 
 > Data Literacy Foundations · 2026 Fall · Assignment 4 (PRD & AI-Assisted Web Service)
 
-**Live demo:** https://duedash.vercel.app _(Vercel deployment URL)_
+**Live demo:** https://duedash-five.vercel.app  
+**Repository:** https://github.com/gamja124/duedash
 
 ## Project overview
 
@@ -54,7 +55,7 @@ No sign-up and no server: all data is stored in the browser's `localStorage`.
 It is a static site, so any static file server works:
 
 ```bash
-git clone https://github.com/<your-id>/duedash.git
+git clone https://github.com/gamja124/duedash.git
 cd duedash
 python -m http.server 5173     # or: npx serve .
 ```
@@ -63,8 +64,15 @@ Then open http://localhost:5173. (Opening `index.html` directly by double-click 
 
 ## Deployment
 
-Deployed on Vercel as a static project (framework preset: *Other*, no build command, output directory: root).
-Every push to `main` triggers a new deployment.
+Deployed on Vercel as a static project (no build command, output directory: project root) using the Vercel CLI:
+
+```bash
+npm i -g vercel
+vercel login
+vercel deploy --prod
+```
+
+Production URL: **https://duedash-five.vercel.app**
 
 ## Documents
 
