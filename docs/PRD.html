@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>DueDash — PRD & AI Development Report</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: "Segoe UI", "Malgun Gothic", sans-serif; color: #1c2033; font-size: 10.5pt; line-height: 1.5; }
+  h1 { font-size: 22pt; margin: 0 0 4px; color: #4f46e5; }
+  h2 { font-size: 14pt; border-bottom: 2px solid #4f46e5; padding-bottom: 3px; margin: 22px 0 8px; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14px 0 4px; page-break-after: avoid; }
+  .meta { color: #6a7087; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; page-break-inside: avoid; }
+  th, td { border: 1px solid #d9dce6; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #eef0ff; }
+  .must { color: #dc2626; font-weight: 700; } .should { color: #d97706; font-weight: 700; } .nice { color: #059669; font-weight: 700; }
+  .box { background: #f6f7fb; border-left: 4px solid #4f46e5; padding: 8px 12px; margin: 8px 0; page-break-inside: avoid; }
+  code { background: #eef0ff; padding: 0 4px; border-radius: 3px; font-size: 9.5pt; }
+  .prompt { background: #1c2033; color: #f3f4ff; padding: 8px 12px; border-radius: 6px; font-family: Consolas, monospace; font-size: 9pt; white-space: pre-wrap; margin: 4px 0 10px; page-break-inside: avoid; }
+  .pb { page-break-before: always; }
+  ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+</style>
+</head>
+<body>
+
+<h1>DueDash</h1>
+<div class="meta">
+  Product Requirements Document &amp; AI-Assisted Development Report<br />
+  Data Literacy Foundations · 2026 Fall · Assignment 4 · Author: Geonu Kim<br />
+  Live site: <b>https://duedash.vercel.app</b> · Repository: <b>https://github.com/gamja124/duedash</b>
+</div>
+
+<h2>1. Product Overview</h2>
+<p><b>DueDash</b> is a lightweight web service that helps university students keep track of all their assignment
+deadlines in one place and start working on the most urgent one. Students enter each assignment once; DueDash
+then shows a single prioritized list with color-coded D-day labels, summarizes the week's workload, and offers a
+Pomodoro focus timer that is linked to a specific assignment.</p>
+<div class="box"><b>Problem.</b> A typical student takes 5–6 courses, and each course announces deadlines in a different
+place (LMS pages, syllabus PDFs, e-mail, messenger group chats). With no single view, small assignments are forgotten
+and large ones are started too late. Existing tools (calendar apps, Notion) are either too generic or require
+setup time that students do not want to spend.<br />
+<b>Solution.</b> A zero-setup, no-login planner focused only on <i>assignments and deadlines</i>, with a clear answer to
+"What should I work on right now?"</div>
+
+<h2>2. Target Users</h2>
+<table>
+  <tr><th style="width:22%">Persona</th><th>Needs &amp; pain points</th><th style="width:28%">Usage scenario</th></tr>
+  <tr><td><b>Busy undergraduate</b><br />(e.g., 2nd-year engineering student, 6 courses)</td>
+      <td>Deadlines scattered across platforms; often realizes a deadline the night before; wants to see the whole week at a glance.</td>
+      <td>Enters all assignments at the start of the week and checks the list every day.</td></tr>
+  <tr><td><b>Procrastinating student</b></td>
+      <td>Knows what is due but has trouble starting; needs a small push and a sense of progress.</td>
+      <td>Opens the Focus timer on the top assignment and does one 25-minute session.</td></tr>
+  <tr><td><b>Privacy-conscious / no-signup user</b></td>
+      <td>Does not want to create yet another account.</td>
+      <td>Uses the service immediately; data stays in the browser.</td></tr>
+</table>
+
+<h2>3. Project Goals</h2>
+<ol>
+  <li>A user can add an assignment in <b>under 15 seconds</b> with only a title and due date required.</li>
+  <li>A user can identify the <b>most urgent assignment within 3 seconds</b> of opening the Planner (sorted by due date, urgency colors).</li>
+  <li>Provide at least <b>three interactive features</b> that support the service purpose: planner CRUD + filters, D-day/statistics, focus timer.</li>
+  <li>Work on <b>desktop and mobile</b> (≥ 375 px width) and persist data across page reloads without a backend.</li>
+  <li>Be publicly <b>deployed on Vercel</b> with no broken links, with source code and README on GitHub.</li>
+</ol>
+
+<h2>4. Core User Scenario</h2>
+<div class="box">
+<b>Sunday evening, Minji (2nd-year student)</b> opens DueDash on her laptop.
+<ol>
+  <li>On <b>Home</b>, the "Up next" widget is empty, so she clicks <i>Open my planner</i>.</li>
+  <li>In <b>Planner</b>, she adds five assignments from her LMS: title, course, due date, priority, and estimated hours.
+      The form rejects an entry with no title and shows an inline error.</li>
+  <li>The list instantly sorts by deadline. "Reading response" is red (<i>Overdue</i>), "Assignment 4" shows orange <i>D-1</i>.
+      The stats show <i>3 due in 7 days</i> and <i>16 hours of work left</i>.</li>
+  <li>She filters by course "Calculus II" to check math homework, then returns to "All".</li>
+  <li>She clicks <b>Focus</b> next to "Assignment 4". The Focus page opens with that assignment preselected; she starts a 25-minute session.</li>
+  <li>When the timer ends, a sound plays, 25 minutes are logged to "Assignment 4", and the timer switches to a 5-minute break.</li>
+  <li>After submitting, she ticks the checkbox; the progress bar rises and the item moves to the <i>Done</i> tab.
+      Next morning, the Home widget shows her remaining deadlines.</li>
+</ol></div>
+
+<h2>5. Feature List</h2>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:26%">Feature</th><th>Description</th><th style="width:13%">Priority</th></tr>
+  <tr><td>F1</td><td>Add assignment</td><td>Form with title*, course (autocomplete from existing courses), due date*, priority, estimated hours; inline validation.</td><td class="must">Must-have</td></tr>
+  <tr><td>F2</td><td>Assignment list + D-day</td><td>Cards sorted by due date; D-N / hours-left / Overdue labels; red-orange-green urgency colors; auto-refresh every minute.</td><td class="must">Must-have</td></tr>
+  <tr><td>F3</td><td>Complete / delete</td><td>Checkbox to mark done (strikethrough), delete with confirmation.</td><td class="must">Must-have</td></tr>
+  <tr><td>F4</td><td>Local persistence</td><td>All data saved in <code>localStorage</code>; survives reloads; no login.</td><td class="must">Must-have</td></tr>
+  <tr><td>F5</td><td>Navigation &amp; responsive layout</td><td>Sticky top navigation across 4 pages; hamburger menu on mobile.</td><td class="must">Must-have</td></tr>
+  <tr><td>F6</td><td>Filter, search, sort</td><td>Status tabs (Active/Done/All), course filter, keyword search, sort by due date or priority.</td><td class="should">Should-have</td></tr>
+  <tr><td>F7</td><td>Workload dashboard</td><td>Stats (active, due in 7 days, overdue, hours left) and overall progress bar.</td><td class="should">Should-have</td></tr>
+  <tr><td>F8</td><td>Focus timer</td><td>Pomodoro 25/5/15 with progress ring, linked to an assignment; minutes added to that assignment; today's log.</td><td class="should">Should-have</td></tr>
+  <tr><td>F9</td><td>"Up next" widget on Home</td><td>Shows the 4 nearest active deadlines.</td><td class="should">Should-have</td></tr>
+  <tr><td>F10</td><td>Sample data &amp; guide</td><td>One-click sample assignments; Guide page with FAQ accordion and data reset.</td><td class="nice">Nice-to-have</td></tr>
+  <tr><td>F11</td><td>Cloud sync / LMS import / notifications</td><td>Out of scope for this version (would require a backend).</td><td class="nice">Nice-to-have (future)</td></tr>
+</table>
+
+<h2>6. Page Structure</h2>
+<table>
+  <tr><th style="width:18%">Page</th><th>Sections &amp; contents</th></tr>
+  <tr><td><b>Home</b><br /><code>index.html</code></td><td>Hero (value proposition + CTA buttons) · "Up next" widget · 3 feature cards · "Three steps" how-it-works · "Why students need it".</td></tr>
+  <tr><td><b>Planner</b><br /><code>planner.html</code></td><td>Left: new-assignment form. Right: 4 stat cards · progress bar · toolbar (status tabs, search, course filter, sort) · assignment cards · empty state with sample-data button.</td></tr>
+  <tr><td><b>Focus</b><br /><code>focus.html</code></td><td>Assignment selector · mode tabs (Focus/Break/Long break) · circular timer · Start/Pause, Reset, Skip · Today panel (total minutes, session log).</td></tr>
+  <tr><td><b>Guide</b><br /><code>guide.html</code></td><td>Getting-started steps · color legend · data &amp; privacy note with reset button · FAQ accordion.</td></tr>
+</table>
+<p>Navigation: a sticky header with links to all four pages appears on every page; the current page is highlighted.
+Cross-links: Home → Planner (CTA), Planner card → Focus (with <code>?task=id</code>), Focus → Planner (empty hint).</p>
+
+<h2>7. Technical Requirements</h2>
+<ul>
+  <li><b>Front-end:</b> HTML5, CSS3 (Grid, Flexbox, custom properties, media queries), vanilla JavaScript (ES2020). No framework, no build step — simple to explain and fast to load.</li>
+  <li><b>Data:</b> browser <code>localStorage</code> (JSON) through a small data-layer module (<code>js/store.js</code>); no backend or database (per assignment notes).</li>
+  <li><b>Code organization:</b> one HTML file per page, one shared stylesheet, one shared data/helper script plus one script per page.</li>
+  <li><b>Security/robustness:</b> all user text is HTML-escaped before rendering; corrupted storage falls back to an empty list.</li>
+  <li><b>Timer accuracy:</b> based on wall-clock end time (<code>Date.now()</code>) rather than counting intervals, so it stays correct in background tabs.</li>
+  <li><b>Hosting:</b> GitHub repository connected to Vercel (static project, auto-deploy on push to <code>main</code>).</li>
+  <li><b>Browser support:</b> latest Chrome, Edge, Safari, Firefox; mobile width ≥ 375 px.</li>
+</ul>
+
+<h2>8. Design Requirements</h2>
+<ul>
+  <li><b>Visual style:</b> clean, calm, card-based UI with soft shadows and rounded corners (14 px) — the tool should reduce stress, not add to it.</li>
+  <li><b>Color direction:</b> indigo primary (<code>#4F46E5</code>) on a light gray background; semantic urgency colors —
+      red (overdue), orange (≤ 3 days), green (later). Priority badges reuse the same palette.</li>
+  <li><b>Layout:</b> max width 1100 px; two-column layouts on desktop (form | list, timer | log) collapsing to one column below 900 px; hamburger navigation below 640 px.</li>
+  <li><b>Navigation:</b> 4 items in a sticky header, active page highlighted as a filled pill.</li>
+  <li><b>UX principles:</b> (1) minimum required input (title + due date, due defaults to tomorrow 23:59);
+      (2) immediate feedback via toast messages and animations; (3) "what's next" is always visible (sorted list, Home widget);
+      (4) friendly empty states with a next action; (5) accessible labels, ARIA attributes and keyboard support (Space for timer).</li>
+</ul>
+
+<h2>9. Milestones</h2>
+<table>
+  <tr><th style="width:22%">Date</th><th style="width:28%">Milestone</th><th>Deliverable / definition of done</th></tr>
+  <tr><td>Dec 3, 2026</td><td>Assignment announced</td><td>Topic brainstorming; choose "student deadline planner".</td></tr>
+  <tr><td>Dec 16 (AM)</td><td>M1 · PRD complete</td><td>Sections 1–9 of this document; feature priorities fixed.</td></tr>
+  <tr><td>Dec 16 (PM)</td><td>M2 · First prototype</td><td>4 pages with navigation and shared styles; Planner add/list working.</td></tr>
+  <tr><td>Dec 16 (PM)</td><td>M3 · Final implementation</td><td>All Must/Should features; browser testing on desktop &amp; mobile; bug fixes.</td></tr>
+  <tr><td>Dec 16 (night)</td><td>M4 · Vercel deployment</td><td>GitHub repo + README; Vercel production URL live; links verified.</td></tr>
+  <tr><td>Dec 17, 2026</td><td>Submission</td><td>PRD/report PDF, GitHub link, Vercel link submitted.</td></tr>
+</table>
+
+<h1 class="pb" style="font-size:18pt">AI-Assisted Development &amp; Deployment Report</h1>
+
+<h2>A. AI tools used</h2>
+<ul>
+  <li><b>Claude Code</b> (Anthropic, Claude Opus model) running in the Claude desktop app as an autonomous coding agent —
+      it read the assignment PDF, wrote the PRD, generated code, tested the site in a built-in browser, and handled git/Vercel.</li>
+  <li>Claude's built-in browser preview — used for manual/automated testing of each page (desktop and 375 px mobile).</li>
+</ul>
+
+<h2>B. Tasks AI helped with</h2>
+<ol>
+  <li>Analyzing the assignment PDF and turning its requirements into a checklist.</li>
+  <li>Choosing a service idea and writing the PRD (users, goals, features with priorities, page structure, design).</li>
+  <li>Generating HTML/CSS/JS for four pages, a shared data layer, and page scripts.</li>
+  <li>Testing: form validation, HTML-escaping, filters, completion, timer, mobile menu, FAQ accordion.</li>
+  <li>Writing the README, creating the GitHub repository, and deploying to Vercel.</li>
+</ol>
+
+<h2>C. Representative prompts / instructions</h2>
+<p><b>Prompt 1 — the original request given to the AI agent (translated from Korean):</b></p>
+<div class="prompt">"[assignment-4.pdf attached] I need to do this. AI use is strongly encouraged. Git is connected,
+so you upload it, and do all of Vercel too. Ask me as little as possible."</div>
+<p><b>Instruction 2 — product planning step (the agent's working instruction, approved as the plan):</b></p>
+<div class="prompt">"Pick a service with clear target users: an assignment-deadline planner for university students.
+Build it as a static site (HTML/CSS/JS, no backend) with 4 pages — Home, Planner, Focus, Guide —
+store data in localStorage, and make the Planner the core interactive feature."</div>
+<p><b>Instruction 3 — implementation step:</b></p>
+<div class="prompt">"Planner: form with validation (title + due date required), cards sorted by due date with
+D-day labels and red/orange/green urgency, filters by status/course, search, sort by priority,
+stats and a progress bar. Focus: 25/5/15 Pomodoro linked to a selected assignment, adding the
+minutes to that assignment. Escape all user input before inserting into the DOM."</div>
+<p><b>Instruction 4 — testing step:</b></p>
+<div class="prompt">"Run the site locally, load sample data, submit an empty form, add a task whose title contains
+HTML, filter by course, mark one as done, open Focus from a task card, and check the mobile menu
+at 375px. Fix anything that looks wrong."</div>
+
+<h2>D. What was modified or improved after the first AI output</h2>
+<ul>
+  <li><b>D-day calculation:</b> first version counted 24-hour blocks and rounded up, so an assignment due "tomorrow 23:59"
+      showed <i>D-2</i>. Changed to calendar-day difference so it shows <i>D-1</i>, matching how students read D-days.</li>
+  <li><b>Skip button in Focus:</b> first version credited a full 25 minutes even when the user skipped after a few seconds.
+      Now only the actually elapsed minutes are logged, and sessions shorter than 1 minute are not logged.</li>
+  <li><b>Paused timer title:</b> the browser tab title kept showing the old countdown after pausing; fixed to reset the title.</li>
+  <li><b>Due-date default:</b> set to tomorrow 23:59 to reduce input effort (most LMS deadlines are at midnight).</li>
+  <li><b>Empty states:</b> added a "Load sample assignments" button so first-time visitors (and graders) can try the service immediately.</li>
+</ul>
+
+<h2>E. Bugs, errors and limitations found</h2>
+<table>
+  <tr><th style="width:32%">Issue</th><th>How it was found / fixed</th></tr>
+  <tr><td>D-day off by one (D-2 for tomorrow)</td><td>Found in browser test with sample data; fixed in <code>dueInfo()</code> in <code>js/store.js</code>.</td></tr>
+  <tr><td>Skip logged a full session</td><td>Found during code review of <code>focus.js</code>; added elapsed-time crediting.</td></tr>
+  <tr><td>Tab title not reset on pause</td><td>Found in browser test (title stayed "24:58 · DueDash Focus"); reset in <code>stop()</code>.</td></tr>
+  <tr><td>Possible HTML injection via titles</td><td>Prevented by <code>escapeHTML()</code>; verified by adding a title containing <code>&lt;b&gt;</code> tags, which rendered as plain text.</td></tr>
+  <tr><td>Deployment environment</td><td>Node.js / GitHub CLI were not installed on the PC, so the agent created the repository and the Vercel project through the web UI in a browser instead of CLIs.</td></tr>
+  <tr><td>Limitation: data is per-browser</td><td>By design (no backend). Cloud sync and LMS import are listed as future Nice-to-have features.</td></tr>
+</table>
+
+<h2>F. Final deployment</h2>
+<ul>
+  <li><b>Vercel URL:</b> https://duedash.vercel.app</li>
+  <li><b>GitHub repository:</b> https://github.com/gamja124/duedash</li>
+</ul>
+<p><b>Reflection.</b> AI made it possible to go from requirements to a deployed service in a single day, but the
+first output was not perfect: three real bugs were only found by testing in a browser and reading the code.
+The PRD acted as the specification that the AI's output was checked against.</p>
+
+</body>
+</html>

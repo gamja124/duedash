@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DueDash · Assignment deadline planner for students</title>
+  <meta name="description" content="DueDash helps university students track every assignment deadline in one place and focus on what is due next." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📌</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html"><span class="brand-mark">D</span>DueDash</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="planner.html">Planner</a></li>
+        <li><a href="focus.html">Focus</a></li>
+        <li><a href="guide.html">Guide</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">For university students</span>
+        <h1>Never miss a <span>deadline</span> again.</h1>
+        <p class="lead">
+          Assignments are scattered across LMS pages, syllabi and group chats.
+          DueDash gathers them into one prioritized list, shows exactly how many days you have left,
+          and helps you start working with a built-in focus timer.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="planner.html">Open my planner →</a>
+          <a class="btn btn-ghost" href="guide.html">How it works</a>
+        </div>
+      </div>
+      <aside class="card" aria-labelledby="upnext-title">
+        <h2 id="upnext-title" style="font-size:1.1rem">⏰ Up next</h2>
+        <ul class="upcoming-list" id="upcoming"></ul>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h2>What you can do with DueDash</h2>
+      <div class="grid grid-3">
+        <article class="card feature-card">
+          <div class="feature-icon">🗂</div>
+          <h3>Collect every assignment</h3>
+          <p>Add title, course, due date, priority and estimated hours in seconds. Data stays in your browser — no sign-up.</p>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-icon">🚦</div>
+          <h3>See urgency at a glance</h3>
+          <p>Color-coded D-day labels, overdue warnings and filters by course or status tell you what to do first.</p>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-icon">⏱</div>
+          <h3>Start with a focus session</h3>
+          <p>Launch a 25-minute Pomodoro for a specific assignment and track how much time you actually spent.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section grid grid-2">
+      <div>
+        <h2>Three steps to a calmer week</h2>
+        <ol class="steps">
+          <li><strong>Add</strong> the assignments from your syllabi and LMS into the Planner.</li>
+          <li><strong>Prioritize</strong> using D-day colors, filters and the weekly summary.</li>
+          <li><strong>Focus</strong> on the top item with the timer and check it off when done.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.1rem">Why students need it</h2>
+        <p style="color:var(--muted);margin:0">
+          A typical student takes 5–6 courses, each with its own deadlines and submission platform.
+          Without a single view, small assignments get forgotten and big ones get started too late.
+          DueDash is a lightweight, zero-setup tool built for exactly that problem.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © <span id="year"></span> DueDash · Data Literacy Foundations Assignment 4 project
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

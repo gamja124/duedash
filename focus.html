@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus · DueDash</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📌</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html"><span class="brand-mark">D</span>DueDash</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html">Planner</a></li>
+        <li><a href="focus.html" class="active" aria-current="page">Focus</a></li>
+        <li><a href="guide.html">Guide</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Focus Session</h1>
+      <p>Pick an assignment, start a 25-minute Pomodoro, and the time is logged to that assignment.</p>
+    </div>
+
+    <div class="focus-layout">
+      <section class="card timer-card" aria-label="Timer">
+        <div class="current-task">
+          <label for="task-select">Working on</label>
+          <select id="task-select"></select>
+          <p class="error-text" id="no-tasks-hint" style="color:var(--muted)" hidden>
+            No active assignments. <a href="planner.html">Add some in the Planner</a> to link your sessions.
+          </p>
+        </div>
+
+        <div class="segmented mode-tabs" id="mode-tabs" role="group" aria-label="Timer mode">
+          <button type="button" data-mode="focus" class="active">Focus 25</button>
+          <button type="button" data-mode="short">Break 5</button>
+          <button type="button" data-mode="long">Long break 15</button>
+        </div>
+
+        <div class="timer-ring">
+          <svg width="260" height="260" viewBox="0 0 260 260" aria-hidden="true">
+            <circle class="ring-bg" cx="130" cy="130" r="115" />
+            <circle class="ring-fg" cx="130" cy="130" r="115" />
+          </svg>
+          <div class="timer-display" id="time" aria-live="polite">25:00<small id="mode-label">Focus</small></div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="start" type="button" style="min-width:120px">Start</button>
+          <button class="btn btn-ghost" id="reset" type="button">Reset</button>
+          <button class="btn btn-ghost" id="skip" type="button">Skip ⏭</button>
+        </div>
+        <p style="color:var(--muted);font-size:.85rem;margin:1rem 0 0">Tip: press <kbd>Space</kbd> to start / pause.</p>
+      </section>
+
+      <aside class="card" aria-label="Today's log">
+        <h2 style="font-size:1.1rem">📈 Today</h2>
+        <div class="today-total" id="today-total">0 min</div>
+        <p style="color:var(--muted);margin:0 0 1rem" id="today-count">0 sessions today</p>
+        <ul class="log-list" id="log"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © <span id="year"></span> DueDash · Focus time is added to each assignment in the Planner.
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/focus.js"></script>
+</body>
+</html>

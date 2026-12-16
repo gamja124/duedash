@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide · DueDash</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📌</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html"><span class="brand-mark">D</span>DueDash</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html">Planner</a></li>
+        <li><a href="focus.html">Focus</a></li>
+        <li><a href="guide.html" class="active" aria-current="page">Guide</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Guide &amp; FAQ</h1>
+      <p>Everything you need to know to get started in under a minute.</p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start">
+      <section class="card">
+        <h2 style="font-size:1.15rem">🚀 Getting started</h2>
+        <ol class="steps">
+          <li>Open the <a href="planner.html">Planner</a> and add an assignment with its due date.</li>
+          <li>Check the colored label: <span class="dday overdue">red</span> = overdue,
+            <span class="dday soon">orange</span> = due within 3 days, <span class="dday later">green</span> = more time.</li>
+          <li>Click <strong>Focus</strong> on an assignment to start a 25-minute session for it.</li>
+          <li>Tick the checkbox when you submit — watch your progress bar fill up.</li>
+        </ol>
+        <h2 style="font-size:1.15rem;margin-top:1.5rem">🔒 Your data</h2>
+        <p style="color:var(--muted)">DueDash has no server and no account. Everything is saved in your browser's
+          <code>localStorage</code>, so it stays on this device only.</p>
+        <button class="btn btn-danger btn-sm" id="reset-data" type="button">Clear all my data</button>
+      </section>
+
+      <section class="card">
+        <h2 style="font-size:1.15rem">❓ FAQ</h2>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Who is DueDash for?</button>
+          <div class="faq-a"><p>University students juggling several courses whose deadlines are spread over different LMS pages, syllabi and messenger chats.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How is the D-day calculated?</button>
+          <div class="faq-a"><p>It compares the due date and time with the current time. Within 24 hours it shows hours left; after the deadline it shows "Overdue" or D+N. Labels refresh every minute.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What is the Pomodoro technique?</button>
+          <div class="faq-a"><p>Work for 25 minutes, then take a 5-minute break. After four sessions, take a longer 15-minute break. DueDash switches modes automatically.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Will my data sync to my phone?</button>
+          <div class="faq-a"><p>Not in this version. Data is stored per browser. Cloud sync is listed as a future (nice-to-have) feature in the PRD.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I try it without entering my own data?</button>
+          <div class="faq-a"><p>Yes — on an empty Planner, click "Load sample assignments" to see how everything works.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © <span id="year"></span> DueDash · Built with HTML, CSS &amp; JavaScript, deployed on Vercel.
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/guide.js"></script>
+</body>
+</html>
