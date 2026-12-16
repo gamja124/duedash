@@ -176,12 +176,12 @@ sample data loaded. They show how each requirement in the PRD was implemented.</
   <li>Testing: form validation, HTML-escaping, filters, completion, timer, mobile menu, FAQ accordion.</li>
   <li>Writing the README, creating the GitHub repository, and deploying to Vercel.</li>
   <li>Reviewing the submission against the assignment requirements and adding screenshots of the deployed site to this document.</li>
+  <li>Explaining the key parts of the generated code so I can understand and present it (section F).</li>
 </ol>
 
 <h2>C. Representative prompts / instructions</h2>
 <p><b>Prompt 1 — the original request given to the AI agent (translated from Korean):</b></p>
-<div class="prompt">"[assignment-4.pdf attached] I need to do this. AI use is strongly encouraged. Git is connected,
-so you upload it, and do all of Vercel too. Ask me as little as possible."</div>
+<div class="prompt">"[assignment-4.pdf attached] I need to do this. AI use is strongly encouraged. Git is connected, so you upload it, and do all of Vercel too. Ask me as little as possible."</div>
 <p><b>Prompt 2 — asking the AI to self-check the result against the grading criteria (translated from Korean):</b></p>
 <div class="prompt">"Can this get full marks?"</div>
 <p style="margin-top:-4px">The AI answered with a requirement-by-requirement checklist and listed risks (e.g., I must be able to explain
@@ -189,19 +189,18 @@ the code; a student ID was missing; no screenshots showing PRD ↔ implementatio
 <p><b>Prompt 3 — follow-up based on that review:</b></p>
 <div class="prompt">"Yes, add them. My student ID is 20260055."</div>
 <p style="margin-top:-4px">Result: Section 10 (screenshots of the deployed site) and the student ID were added to this PDF.</p>
-<p><b>Instruction 4 — product planning step (the AI agent's own working instruction):</b></p>
-<div class="prompt">"Pick a service with clear target users: an assignment-deadline planner for university students.
-Build it as a static site (HTML/CSS/JS, no backend) with 4 pages — Home, Planner, Focus, Guide —
-store data in localStorage, and make the Planner the core interactive feature."</div>
-<p><b>Instruction 5 — implementation step:</b></p>
-<div class="prompt">"Planner: form with validation (title + due date required), cards sorted by due date with
-D-day labels and red/orange/green urgency, filters by status/course, search, sort by priority,
-stats and a progress bar. Focus: 25/5/15 Pomodoro linked to a selected assignment, adding the
-minutes to that assignment. Escape all user input before inserting into the DOM."</div>
-<p><b>Instruction 6 — testing step:</b></p>
-<div class="prompt">"Run the site locally, load sample data, submit an empty form, add a task whose title contains
-HTML, filter by course, mark one as done, open Focus from a task card, and check the mobile menu
-at 375px. Fix anything that looks wrong."</div>
+<p><b>Prompt 4 — asking the AI to explain the code so I can understand it (translated from Korean):</b></p>
+<div class="prompt">"Summarize only the important parts so that I can understand the code."</div>
+<p style="margin-top:-4px">The AI explained the file structure, the localStorage data layer, <code>dueInfo()</code>, the
+<code>render()</code> pipeline (read → filter → sort → draw), form validation, <code>escapeHTML()</code>, event delegation and the
+timer logic, together with likely questions (e.g., "Why does data survive a reload?"). I then asked it to put this into the final report
+("No, just update the final submission report"), which became section F (Key code walkthrough).</p>
+<p><b>Instruction 5 — product planning step (the AI agent's own working instruction):</b></p>
+<div class="prompt">"Pick a service with clear target users: an assignment-deadline planner for university students. Build it as a static site (HTML/CSS/JS, no backend) with 4 pages — Home, Planner, Focus, Guide — store data in localStorage, and make the Planner the core interactive feature."</div>
+<p><b>Instruction 6 — implementation step:</b></p>
+<div class="prompt">"Planner: form with validation (title + due date required), cards sorted by due date with D-day labels and red/orange/green urgency, filters by status/course, search, sort by priority, stats and a progress bar. Focus: 25/5/15 Pomodoro linked to a selected assignment, adding the minutes to that assignment. Escape all user input before inserting into the DOM."</div>
+<p><b>Instruction 7 — testing step:</b></p>
+<div class="prompt">"Run the site locally, load sample data, submit an empty form, add a task whose title contains HTML, filter by course, mark one as done, open Focus from a task card, and check the mobile menu at 375px. Fix anything that looks wrong."</div>
 
 <h2>D. What was modified or improved after the first AI output</h2>
 <ul>
