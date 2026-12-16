@@ -225,7 +225,42 @@ at 375px. Fix anything that looks wrong."</div>
   <tr><td>Limitation: data is per-browser</td><td>By design (no backend). Cloud sync and LMS import are listed as future Nice-to-have features.</td></tr>
 </table>
 
-<h2>F. Final deployment</h2>
+<h2>F. Key code walkthrough</h2>
+<p>To make sure I understand and can explain the AI-generated code, the most important parts are summarized below.</p>
+<table>
+  <tr><th style="width:24%">Part (file)</th><th>What it does and why</th></tr>
+  <tr><td><b>File structure</b></td><td>One HTML file per page; <code>css/style.css</code> is shared. Every page loads <code>js/store.js</code> first
+    (shared data + helpers), then its own script. Shared logic lives in one place to avoid duplication.</td></tr>
+  <tr><td><b>Data layer</b><br /><code>Store</code> · store.js</td><td>No server, so data is kept in <code>localStorage</code>, which only stores strings:
+    <code>JSON.stringify</code> on save, <code>JSON.parse</code> on load (with a <code>try/catch</code> fallback to <code>[]</code> if data is corrupted).
+    <code>addTask</code> / <code>updateTask</code> / <code>deleteTask</code> all follow <i>read → modify array → write back</i>.
+    A task is an object: <code>{id, title, course, due, priority, hours, done, focusMinutes}</code>.</td></tr>
+  <tr><td><b>D-day</b><br /><code>dueInfo()</code> · store.js</td><td>Computes <code>due − now</code>. Past due → "Overdue"/"D+N" (red); under 24 h → "Nh left" (orange);
+    otherwise the <i>calendar-day</i> difference between the two dates at midnight → "D-N" (orange if ≤ 3 days, else green).
+    The returned <code>level</code> becomes a CSS class (<code>urgency-overdue</code> …) that colors the card border.</td></tr>
+  <tr><td><b>Rendering</b><br /><code>render()</code> · planner.js</td><td>Called after every change. Steps: (1) read tasks, (2) update stats &amp; progress bar,
+    (3) <code>filter()</code> by the <code>state</code> object (status, course, search), (4) <code>sort()</code> by due date or priority,
+    (5) build HTML with <code>map()</code> and set <code>innerHTML</code>. Filter controls only change <code>state</code> and call <code>render()</code>;
+    <code>setInterval(render, 60000)</code> keeps D-day labels current.</td></tr>
+  <tr><td><b>Add + validation</b><br />planner.js</td><td><code>e.preventDefault()</code> stops the page reload on submit; <code>validate()</code> checks the required title/due date
+    and the 0–100 hours range and shows inline errors; only valid data is saved.</td></tr>
+  <tr><td><b>Safety</b><br /><code>escapeHTML()</code></td><td>User text is inserted with <code>innerHTML</code>, so <code>&lt; &gt; &amp; " '</code> are converted to HTML entities first
+    to prevent script injection (XSS).</td></tr>
+  <tr><td><b>Event delegation</b><br />planner.js</td><td>One click listener on the list (<code>&lt;ul&gt;</code>) instead of one per card. It finds the card with
+    <code>closest(".task")</code> and its <code>data-id</code>, then checks whether the checkbox or the delete button was clicked.
+    Cards are recreated on every render, so per-card listeners would have to be re-attached each time.</td></tr>
+  <tr><td><b>Focus timer</b><br />focus.js</td><td>The Planner's Focus button opens <code>focus.html?task=&lt;id&gt;</code>; <code>URLSearchParams</code> preselects that task.
+    The timer stores the end time (<code>endAt</code>) and computes <code>endAt − Date.now()</code> on each tick instead of subtracting 1 per second,
+    because browsers slow down timers in background tabs. On completion, <code>complete()</code> logs the session, adds 25 min to the task's
+    <code>focusMinutes</code>, and switches to a break (a long break after every 4th session). The ring is an SVG circle whose
+    <code>stroke-dashoffset</code> follows the remaining ratio.</td></tr>
+  <tr><td><b>Home widget</b><br />home.js</td><td>Same data source: active tasks → sorted by due date → first 4 (<code>filter → sort → slice</code>).</td></tr>
+</table>
+<div class="box"><b>One-sentence summary:</b> data is a JSON array in localStorage; after any change, <code>render()</code> re-draws the screen
+(read → filter → sort → draw); <code>dueInfo()</code> decides each task's D-day label and color; the timer uses wall-clock end time and
+records focus minutes on the selected task.</div>
+
+<h2>G. Final deployment</h2>
 <ul>
   <li><b>Vercel URL:</b> https://duedash-five.vercel.app</li>
   <li><b>GitHub repository:</b> https://github.com/gamja124/duedash</li>
